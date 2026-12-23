@@ -1,39 +1,21 @@
-//palindrom check for array numbers
 #include<stdio.h>
 int main()
 {
-   int n;
-    printf("how many numbers to check\t");
-    scanf("%d", &n);
-    int a[n],b[n];
-    int i=0;
-    
-    printf("enter numbers one by one \t");
-for(i=0;i<n;i++)
+int n,x=0,a,temp;
+printf("enter a number");
+scanf("%d",&n);
+temp=n;
+for(;n!=0;)
 {
-scanf("%d",&a[i]);
-
+a=n%10;
+x=x*10+a;
+n=n/10;
 }
- 
-    int j,x=0;
-    for(i=0;i<n;i++)
-    {
-        x=0;
-    for(j=a[i];j!=0;)
-    {
-        int rem;
-rem=j%10;
-x=10*x+rem;
-j=j/10;
-    }
-b[i]=x;
-    }
-    for(i=0;i<n;i++)
-    {
-        if(a[i]==b[i])
-        printf("%d:it is palindrom\n",b[i]);
-        else 
-        printf("%d:it is non-palindrom\n",b[i]);
-    }
+if(temp==x)
+printf("it is a palindrom\n");
+else
+printf("it is not a palindrom\n");
 
+return 0;
 }
+
